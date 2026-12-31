@@ -1,0 +1,7 @@
+.DS_Store
+build/
+xcuserdata/
+*.bak
+*.pro
+*.zip
+v1.py
