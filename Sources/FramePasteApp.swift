@@ -12,10 +12,13 @@ struct FramePasteApp: App {
             Button("Capture Screen (⌥Z)") { model.run() }
             Divider()
             // Newest first; click to copy again
-            ForEach(Array(model.history.enumerated()), id: \.offset) { i, shot in
-                Button { model.copy(shot) } label: {
-                    Label { Text("Shot \(i + 1)") } icon: { Image(nsImage: model.thumb(shot)) }
-                        .labelStyle(.titleAndIcon)
+            Menu("Recent Captures") {
+                if model.history.isEmpty { Text("No captures yet") }
+                ForEach(Array(model.history.enumerated()), id: \.offset) { i, shot in
+                    Button { model.copy(shot) } label: {
+                        Label { Text("Shot \(i + 1)") } icon: { Image(nsImage: model.thumb(shot)) }
+                            .labelStyle(.titleAndIcon)
+                    }
                 }
             }
             Divider()
@@ -82,7 +85,7 @@ final class Model: ObservableObject {
             config.height = Int(size.height * scale)
             let cg = try await SCScreenshotManager.captureImage(contentFilter: filter, configuration: config)
             let image = NSImage(cgImage: cg, size: size)
-            history = Array(([image] + history).prefix(2))
+            history = Array(([image] + history).prefix(3))
             copy(image)
             NSSound(named: "Tink")?.play()
         } catch { NSLog("Capture failed: \(error)") }
