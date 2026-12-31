@@ -184,7 +184,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.anand.framepaste;
+				PRODUCT_BUNDLE_IDENTIFIER = com.lore-more.framepaste;
 				SDKROOT = macosx;
 				SWIFT_VERSION = 5.0;
 			};
@@ -201,7 +201,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.anand.framepaste;
+				PRODUCT_BUNDLE_IDENTIFIER = com.lore-more.framepaste;
 				SDKROOT = macosx;
 				SWIFT_VERSION = 5.0;
 			};
